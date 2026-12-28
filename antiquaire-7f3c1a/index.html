@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;connect-src 'none';base-uri 'none';object-src 'none';form-action 'none'">
+<meta name="description" content="Maquette d’un site d’antiquaire en Gironde. Photos d’exemple, aucun objet à vendre.">
+<title>Antiquités à Saint-Jean-d’Illac · Maquette</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="page.js"></script></head>
+<body>
+<p class="bandeau">Maquette. Les photos sont des exemples, rien n’est à vendre ici. <a href="#apropos">En savoir plus</a></p>
+<header><a class="nom" href="#haut" id="haut">Votre nom, antiquaire</a>
+<nav aria-label="Menu"><a href="#pieces">Les pièces</a><a href="#vendre">Vendre un objet</a><a href="#venir">Me rencontrer</a></nav></header>
+<main>
+<section class="une"><div><h1>Antiquités à <span>Saint-Jean-d’Illac</span></h1><p>Meubles, sièges et objets anciens</p></div>
+<img src="commode.webp" srcset="commode-petit.webp 900w, commode.webp 1800w" sizes="100vw" width="1800" height="1401" alt="Commode en acajou à trois rangs de tiroirs, dessus de marbre blanc" fetchpriority="high"></section>
+<section id="pieces"><div class="tete"><h2>Les pièces</h2><div class="filtres" role="group" aria-label="Trier les pièces"></div></div><ul class="grille"></ul></section>
+<section id="vendre" class="vendre"><div><h2>Vous avez un objet à vendre ?</h2><p>Décrivez-le en deux lignes. Une photo entière et une photo d’un détail suffisent pour un premier avis.</p></div>
+<form novalidate><label for="objet">Votre objet</label><input id="objet" autocomplete="off" maxlength="120" placeholder="Une commode de famille">
+<label for="etat">Son état, ses dimensions</label><textarea id="etat" rows="3" maxlength="400" placeholder="Environ 90 cm de large, un pied abîmé"></textarea>
+<p class="erreur" role="alert"></p><button>Préparer mon message</button></form></section>
+<section id="venir" class="venir"><h2>Me rencontrer</h2><dl><div><dt>Où</dt><dd>Saint-Jean-d’Illac et la Gironde</dd></div><div><dt>Quand</dt><dd>Vos horaires, ou sur rendez-vous</dd></div><div><dt>Téléphone</dt><dd>Votre numéro, à toucher pour appeler</dd></div><div><dt>Google</dt><dd>Lien vers votre fiche et votre itinéraire</dd></div></dl></section>
+<section id="apropos" class="apropos"><h2>À propos de cette maquette</h2><p>Page de démonstration proposée par Projet Sureau, en réponse à une demande publique de site vitrine. Ce n’est pas le site d’une entreprise existante. Elle n’enregistre rien, n’envoie rien et n’utilise aucun cookie. Elle est hébergée par GitHub.</p>
+<p>Photos : The Cleveland Museum of Art, collection en accès libre (CC0). Sur le vrai site, ce seraient vos pièces, vos prix et vos mentions légales.</p></section>
+</main>
+<dialog aria-labelledby="d-nom"><button class="fermer" type="button">Fermer</button><img alt=""><div class="d"><h2 id="d-nom"></h2><p class="d-ep"></p><p class="d-mat"></p><p class="d-prix">Prix sur demande</p><button class="demander" type="button">Demander cette pièce</button></div></dialog>
+<dialog class="msg" aria-labelledby="m-t"><h2 id="m-t">Votre message est prêt</h2><textarea rows="7" aria-label="Message"></textarea><p>Sur le vrai site, il partirait directement à l’antiquaire.</p><div><button class="copier" type="button">Copier</button><button class="fermer clair" type="button">Fermer</button></div></dialog>
+</body></html>
