@@ -1,0 +1,122 @@
+:root{
+ --paper:#fffaf0;--ink:#163f2e;--accent:#184f38;--bar:#103d2b;--barink:#fbf6e5;
+ --font:'manrope',sans-serif;--display:'fraunces',Georgia,serif;--weight:540;
+ --rad:10px;--field:#fffdf6;--hair:#93a08a;--red:#a02f1d;
+}
+.mast,.mast h1,.mast>div,.also{display:flex;align-items:center}
+.mast,.also{justify-content:space-between;padding-inline:var(--pad);gap:22px}
+.mast{padding-block:17px;border-bottom:1px solid #173b2c26}
+.mast h1{gap:14px;font-weight:595;font-size:clamp(1.8rem,2.38vw,2.65rem);letter-spacing:-.061em;line-height:1.04}
+.mast svg{width:1.32em;height:auto;flex:none}
+.mast>div{gap:32px;font-size:.95rem;font-weight:650}
+.mast a,.also a{min-height:44px;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.mast a span,.also a span,#ask .primary span{font-family:'dm-sans',sans-serif;font-size:1.25em;line-height:1}
+.skip:not(:focus){clip-path:inset(50%)}
+.mast a:hover,.also a:hover,.wrap .tester:hover{color:var(--red)}
+.mast a:active,.also a:active{transform:translateY(1px)}
+.sample button,footer button{min-height:43px}
+.floral{
+ --bg:#f4bebc;--oval:#f7d8c6;
+ display:grid;grid-template-columns:50% 50%;grid-template-rows:auto 1fr;
+ grid-template-areas:'opening flower' 'form flower';align-items:start;
+ min-height:calc(100svh - 124px);
+}
+.floral[data-kind=terrarium]{--bg:#ccdca6;--oval:#f8eaca}
+.floral[data-kind=couronne]{--bg:#f6cb79;--oval:#ffe3ac}
+.floral[data-kind=bijou]{--bg:#c9c4e6;--oval:#eee1dd}
+.opening,.wrap{width:min(100%,825px);padding-inline:var(--pad);margin-inline:auto;min-width:0}
+.opening{grid-area:opening;padding-top:clamp(30px,3vw,60px)}
+.kicker{font-size:.77rem;line-height:1.45;display:flex;align-items:center;gap:10px;font-weight:750;color:#8f3323;letter-spacing:.08em;text-transform:uppercase}
+.kicker span{display:inline-block;width:25px;height:1px;background:currentColor}
+.opening h2{font-size:clamp(3.2rem,5.6vw,6rem);line-height:1.1;letter-spacing:-.075em;font-weight:550;margin-top:.11em}
+.opening h2 i{margin-left:.06em;font:italic 400 1.26em/.91 'instrument-serif',Georgia,serif;letter-spacing:-.055em}
+.wrap{grid-area:form;padding-bottom:clamp(28px,3vw,70px)}
+.lead{font-size:clamp(.99rem,1.14vw,1.2rem);font-weight:490;line-height:1.55;max-width:49ch;margin:12px 0 25px}
+.specimen{
+ grid-area:flower;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;
+ overflow:hidden;background-color:var(--bg);isolation:isolate;
+}
+.specimen::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.5;
+ background-image:radial-gradient(ellipse at 2px 3px,#431f191a .7px,transparent 1px),radial-gradient(ellipse at 7px 5px,#ffffef40 .55px,transparent 1px);
+ background-size:5px 5px,7px 6px;
+}
+.paper{position:relative;width:min(96%,820px);margin-top:24px;min-width:0;display:grid;place-items:center}
+.paper::before,.paper::after{content:"";position:absolute;border-radius:50%;inset:3.5% 7%;transform:rotate(-15deg);background:var(--oval)}
+.paper::after{inset:2% 5.5%;background:none;border:1px solid #81412742;z-index:0}
+#illustration{width:99%;height:auto;position:relative;display:block;z-index:1;overflow:visible}
+#illustration .cutout{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+ .cutout:not([hidden]){animation:grow .44s cubic-bezier(.16,.76,.35,1)}
+ @keyframes grow{from{transform:translateY(8px) rotate(4deg) scale(.93);opacity:.2}to{transform:none;opacity:1}}
+}
+.specimen figcaption{
+ width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(23px,3.8vw,95px) 25px;
+ font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.05em;
+}
+.specimen .composition{font:italic 400 clamp(2rem,3vw,3.3rem)/1 'instrument-serif',Georgia,serif;letter-spacing:-.04em}
+.dots{display:flex;gap:7px}.dots i{display:block;width:8px;height:8px;border:1px solid var(--ink);border-radius:50%}
+.floral[data-kind=bouquet] .dots i:first-child,.floral[data-kind=terrarium] .dots i:nth-child(2),.floral[data-kind=couronne] .dots i:nth-child(3),.floral[data-kind=bijou] .dots i:nth-child(4){background:var(--ink)}
+.kind legend,#ask label{font-size:.94rem;font-weight:730}
+.flowers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.flowers button{min-height:48px;display:flex;align-items:center;gap:13px;border-radius:100px;border:1px solid var(--hair);padding:10px 19px;font-size:1.01rem;font-weight:640;line-height:1.28}
+.flowers button span{font-size:.725em;opacity:.83;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+.flowers button[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent)}
+.flowers button[aria-pressed=false]:hover{border-color:var(--accent);background:#e8efd9}
+.wrap .idea{font-size:.95rem;line-height:1.48;font-weight:500;max-width:54ch;margin:16px 0 1px}
+.wrap .tester{color:var(--accent);margin-bottom:13px;text-decoration-style:solid;font-weight:700;min-height:43px}
+#ask{gap:15px}
+#ask .duo{gap:15px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#ask input,#ask select{border:1px solid var(--hair);font-size:1rem;font-weight:500;transition:border-color .18s ease,background-color .18s ease;color:var(--ink);background-color:var(--field)}
+#ask input:hover,#ask select:hover{border-color:var(--accent);background-color:#f6f7ed}
+#ask input[aria-invalid=true]{border:2px solid #9a2c20}
+#ask .primary{border-radius:50px;justify-content:space-between;gap:12px;font-size:1.01rem;padding-inline:24px;margin-top:6px;min-height:55px;transition:background-color .19s,transform .19s}
+#ask .primary:hover{background:#0e3525}
+#ask .hint{max-width:52ch;font-size:.86rem;font-weight:500}
+.also{padding-block:25px;background:#dce7be}
+.also p{font:480 clamp(1.2rem,1.86vw,1.8rem)/1.2 var(--display);letter-spacing:-.03em;max-width:44ch}
+.also a{font-size:.94rem;font-weight:700}
+@media(max-width:1100px){
+ .floral{grid-template-columns:53% 47%}
+ .opening,.wrap{padding-inline:4vw}
+ .paper{width:106%}
+ .flowers button{gap:10px;padding-inline:14px;font-size:.96rem}
+ .specimen figcaption{padding-inline:26px}
+ .specimen .composition{font-size:1.95rem}
+ .lead{font-size:.98rem}
+}
+@media(max-width:790px){
+ .mast{padding-block:9px;gap:12px}
+ .mast h1{gap:8px;font-size:clamp(1.22rem,5.65vw,2.05rem)}
+ .mast>div{font-size:.86rem;gap:8px;flex-shrink:0}
+
+ .floral{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:'flower' 'form';min-height:0}
+ .opening{grid-area:flower;align-self:center;z-index:3;pointer-events:none;padding:0 0 14px var(--pad);margin:0;width:44%}
+ .kicker{display:block;font-size:clamp(.625rem,2.1vw,.85rem);line-height:1.4;letter-spacing:.055em;max-width:21ch;font-weight:750;color:#2b4528}
+ .kicker span{display:block;width:0;height:4px}
+ .opening h2{font-size:clamp(2rem,9.25vw,4.6rem);margin-top:10px;line-height:.96}
+ .opening h2 i{margin-left:0;display:block;font-size:1.5em}
+ .specimen{display:grid;grid-template-columns:44% minmax(0,56%);grid-template-rows:minmax(0,1fr);align-items:center;position:relative;min-height:204px;height:clamp(220px,61vw,380px)}
+ .paper{grid-column:2;width:min(101%,347px);margin:0 0 0 -5%;justify-self:center}
+ .specimen figcaption{position:absolute;bottom:15px;left:var(--pad);width:auto;display:flex;gap:10px;font-size:.77rem;line-height:1.35;padding:0}
+ .specimen .composition{display:none}
+ .dots{gap:4px}.dots i{width:6px;height:6px}
+ .wrap{padding:22px var(--pad) 30px}
+ .lead{font-size:.976rem;line-height:1.5;margin:0 0 19px}
+ .flowers button{font-size:.946rem;min-height:46px;padding:8px 15px}
+ .wrap .tester{margin-bottom:9px}
+ .wrap .idea{font-size:.945rem;margin-top:13px}
+ #ask .duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:11px}
+ #ask .primary{font-size:.975rem;padding:13px 20px}
+ .also{display:block;padding-block:24px 18px}.also a{margin-top:9px}
+}
+@media(max-width:365px){
+ .mast{gap:6px}.mast a{font-size:.8rem;gap:3px}
+ .mast h1{gap:6px;font-size:1.16rem}
+ .flowers button{padding-inline:11px;gap:7px;font-size:.9rem}
+ #ask .duo{grid-template-columns:minmax(0,1fr)}
+ #ask .primary{padding-inline:14px;gap:6px;font-size:.916rem}
+ .specimen{height:205px}
+ .kicker{font-size:.57rem}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eddd"><meta name="description" content="Père Louis · Menu de groupe de janvier 2027 · Pessac · Maquette indépendante de Sureau, sans envoi de données.">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self';script-src 'self';img-src 'self' data: blob:;font-src 'self';connect-src 'none';base-uri 'none';object-src 'none';form-action 'none'">
+<title>Père Louis · Menu de groupe de janvier 2027 · Pessac · Maquette Sureau</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../media/base.css"><link rel="stylesheet" href="style.css">
+<script defer src="../media/base.js"></script><script defer src="page.js"></script></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="sample"><span>Maquette indépendante de Sureau</span><button type="button" class="under" data-info>À propos</button></div>
+<main id="contenu"><header class="enseigne">
+  <div class="maison">
+    <span>Traiteur</span>
+    <h1 translate="no">Père <i>Louis</i></h1>
+    <span>Pessac</span>
+  </div>
+</header>
+<form class="feuillet" id="menu-form" autocomplete="off" novalidate aria-labelledby="titre-menu">
+  <div class="carte">
+    <div class="entete">
+      <div>
+        <p class="saison">À emporter <span aria-hidden="true">✦</span> Janvier 2027</p>
+        <h2 id="titre-menu">Menu de groupe</h2>
+      </div>
+      <div class="prix"><strong>29,90 €</strong><span>TTC par personne</span></div>
+    </div>
+    <p class="intro">Voici un extrait du menu. Choisissez une même entrée, un même plat et un même dessert pour toute la table.</p>
+    <div class="detail">
+      <div class="personnes">
+        <label for="menu-people">Convives <small>6 personnes minimum</small></label>
+        <div class="quantite">
+          <button type="button" id="menu-minus" aria-label="Retirer une personne">−</button>
+          <div class="chiffre"><input id="menu-people" name="convives" aria-describedby="menu-count-error" type="number" inputmode="numeric" min="6" step="1" value="6" required autocomplete="off"></div>
+          <button type="button" id="menu-plus" aria-label="Ajouter une personne">+</button>
+        </div>
+      </div>
+      <p class="count-error" id="menu-count-error" role="status"></p>
+      <div class="apercu-mobile"><span>Total indicatif TTC</span><strong aria-hidden="true" id="mobile-total">179,40 €</strong></div>
+      <div class="choix">
+        <label for="menu-entree">Entrée</label>
+        <select id="menu-entree" name="entree" autocomplete="off">
+          <option>Bouchée à la reine</option>
+          <option>Rosace de saumon</option>
+        </select>
+        <label for="menu-plat">Plat</label>
+        <select id="menu-plat" name="plat" autocomplete="off">
+          <option>Volaille aux morilles</option>
+          <option>Rôti de veau aux cèpes</option>
+          <option>Dos de cabillaud</option>
+        </select>
+        <label for="menu-dessert">Dessert</label>
+        <select id="menu-dessert" name="dessert" autocomplete="off">
+          <option>Bavarois framboise</option>
+          <option>Entremets chocolat noisette</option>
+          <option>Cheesecake chocolat blanc</option>
+        </select>
+      </div>
+      <label class="affine"><input type="checkbox" name="fromage" id="menu-cheese" autocomplete="off"><span>Fromage affiné</span><small>+ 5 € par personne</small></label>
+      <button class="under tester" type="button" id="menu-test">Tester avec un exemple</button>
+    </div>
+  </div>
+  <div class="support">
+    <section class="addition" aria-labelledby="libelle-ticket">
+      <div class="ticket-head">
+        <svg viewBox="0 0 90 23" width="90" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+          <path d="M1 14Q13 14 17 10C25 3 35 11 30 16C26 20 21 15 26 12M89 14Q77 14 73 10C65 3 55 11 60 16C64 20 69 15 64 12M29 9Q41 19 45 15Q49 19 61 9M45 15Q37 7 45 1Q53 7 45 15Z"/>
+        </svg>
+        <h3 id="libelle-ticket">Votre sélection</h3>
+        <p>Janvier 2027 · À emporter</p>
+      </div>
+      <div class="lignes">
+        <p id="ticket-entree">Bouchée à la reine</p>
+        <p id="ticket-plat">Volaille aux morilles</p>
+        <p id="ticket-cheese" hidden>Fromage affiné</p>
+        <p id="ticket-dessert">Bavarois framboise</p>
+      </div>
+      <dl class="tarif">
+        <div><dt id="ticket-people">6 × 29,90 €</dt><dd id="ticket-base">179,40 €</dd></div>
+        <div id="ticket-extra" hidden><dt id="ticket-units">6 × 5,00 €</dt><dd id="ticket-supplement"></dd></div>
+      </dl>
+      <div class="total" aria-live="polite" aria-atomic="true">
+        <span>Total indicatif TTC</span>
+        <output form="menu-form" for="menu-people menu-cheese" id="menu-total">179,40 €</output>
+      </div>
+      <button class="primary" type="submit" form="menu-form" id="menu-summary">Préparer ma liste <svg viewBox="0 0 24 20" width="23" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 10H22M14 2L22 10L14 18"/></svg></button>
+      <p class="precisions">Aucune commande ici. Seul le traiteur confirme la disponibilité et le prix.</p>
+    </section>
+  </div>
+</form>
+<div class="suite"><p>Pour voir le menu complet ou coller votre liste dans le formulaire</p><a href="https://pere-louis.fr/repas-de-fetes/" rel="noreferrer" target="_blank">Site officiel de Père Louis <span aria-hidden="true">↗</span></a></div></main>
+<footer><span>Proposition de Sureau · Aperçu non officiel</span><button type="button" data-info class="under">Informations et confidentialité</button></footer>
+<dialog id="info" aria-labelledby="titre-info"><div class="inner">
+<button data-close class="close" aria-label="Fermer">×</button>
+<h2 id="titre-info">À propos de cet aperçu</h2>
+<p>Cette maquette de Sureau illustre une proposition de site. Le dessin et la mise en page sont des propositions originales. Aucun achat, devis ou rendez-vous n’est enregistré.</p>
+<p>Les choix restent dans cet onglet. La maquette n’emploie ni outil de mesure d’audience ni cookie publicitaire. L’hébergeur traite les requêtes nécessaires à l’affichage. Les sites externes ont leurs propres conditions.</p>
+<p>Pour signaler une erreur ou demander le retrait de cette page, répondez au message de Sureau qui vous a transmis ce lien.</p><button class="primary" data-close>Revenir à la maquette</button></div></dialog>
+<dialog id="result" aria-labelledby="titre-result"><div class="inner"><button data-close class="close" aria-label="Fermer">×</button>
+<h2 id="titre-result">Votre message</h2><p id="prose"></p><p class="small" id="extra"></p>
+<div class="buttons"><button id="copy" class="primary">Copier le texte</button><button data-close class="under">Modifier</button></div><p role="status" id="copied"></p></div></dialog>
+</body></html>

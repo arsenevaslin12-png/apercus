@@ -1,0 +1,46 @@
+:root{--ink:#282350;--accent:var(--ink);--on:#fffbef;--bar:#29254d;--barink:#fff8e6;--paper:#fff8e6;--rose:#f7b7c1;--rouge:#a5311b;--prime:#f67243;--font:'dm-sans',sans-serif;--display:'bricolage-grotesque',sans-serif;--weight:790;--rad:24px;--pad:clamp(20px,4.2vw,80px)}
+.entete{display:flex;align-items:center;padding:20px var(--pad) 19px;gap:17px;border-bottom:2px solid}
+h1{font-size:clamp(1.7rem,2.4vw,2.9rem);letter-spacing:-.028em;word-spacing:.06em}
+.entete p{border-left:1px solid;padding-left:17px;font-size:.96rem;font-weight:600;line-height:1.2}
+.entete a,.agenda>a{font-weight:620;font-size:.94rem;text-decoration-thickness:1.5px}
+.entete a{margin-left:auto}
+.affiche{display:grid;grid-template-columns:43% 57%;max-width:1840px;margin:auto;min-height:calc(100svh - 106px)}
+.couverture{display:flex;flex-direction:column;justify-content:center;position:relative;background:var(--rose);border-right:2px solid;isolation:isolate;padding:42px var(--pad) 22px;overflow:hidden}
+.couverture::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#78364225 .6px,transparent 1px) 0 0/5px 5px;z-index:-1}
+.trim{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:670;position:relative}
+.trim i{display:none}
+.couverture h2{font-size:clamp(3.2rem,6.25vw,7.5rem);font-weight:770;letter-spacing:-.028em;word-spacing:.065em;line-height:.935;text-wrap:nowrap;margin-top:18px;isolation:isolate;position:relative}
+.couverture h2 em{font-style:normal;display:inline-block;transform:rotate(-3deg) translateY(3px);background:#fff19d;clip-path:polygon(0 6%,99% 0,100% 97%,1% 100%);padding:0 .15em .16em .08em;margin-left:-.03em}
+.tigre{display:block;width:115%;max-height:52vh;margin:12px auto 0 -7%;overflow:visible}
+.queue,.tete{transform-box:fill-box}
+.queue{transform-origin:92% 91%}
+.tete{transform-origin:50% 91%}
+.remue .queue{animation:salue .75s ease-out}
+.remue .tete{animation:dort .65s ease-in-out}
+@keyframes salue{25%{transform:rotate(-9deg)}70%{transform:rotate(3deg)}}
+@keyframes dort{40%{transform:rotate(4deg) translateY(4px)}}
+.agenda{padding:clamp(36px,4vw,72px) 4vw 50px;max-width:910px;width:100%;margin:auto;min-width:0}
+.when{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(1rem,1.4vw,1.34rem);font-weight:650}
+.when p+p{font:650 .96rem var(--font);color:var(--rouge)}
+#jours{display:grid;grid-template-columns:repeat(6,1fr);margin:19px 0 clamp(30px,3vw,56px);gap:clamp(6px,.78vw,14px)}
+#jours button{isolation:isolate;border:1.7px solid;border-radius:38px;display:grid;justify-items:center;align-content:center;gap:5px;font:550 1rem/1 var(--font);min-height:clamp(78px,7vw,107px);position:relative;background:transparent}
+#jours b{font:760 clamp(1.7rem,2.35vw,2.85rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#jours button:hover{background:#ffead4;transform:translateY(-2px)}
+#jours button:active{transform:translateY(1px)}
+#jours button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink);transform:rotate(-4deg);box-shadow:3px 4px 0 var(--prime)}
+#now{font-size:clamp(2rem,3.55vw,4.25rem);line-height:1.02;letter-spacing:-.024em;word-spacing:.035em}
+#planning{list-style:none;padding:0;border-top:2px solid;margin:24px 0 26px}
+#planning li{display:grid;grid-template-columns:17% minmax(0,1fr) max-content;gap:14px;align-items:center;padding:21px 0;border-bottom:1px solid #28235060}
+#planning time{font:720 clamp(1.18rem,1.73vw,1.96rem)/1 var(--display);white-space:nowrap;letter-spacing:-.018em;word-spacing:.04em}
+#planning strong{font:725 clamp(1.15rem,1.46vw,1.6rem)/1.16 var(--display);letter-spacing:-.014em;display:block;text-wrap:balance}
+#planning p,.hint{font:450 .959rem/1.53 var(--font);margin:6px 0 0;color:#49445c;opacity:1}
+#planning button{font:650 .9rem/1.2 var(--font);min-height:44px;padding:12px 17px;border:1.6px solid var(--ink);background:#fff3a6;color:var(--ink);box-shadow:2px 3px 0 var(--ink)}
+#planning button:hover{background:var(--rose);box-shadow:2px 4px 0 var(--ink);filter:none}
+#planning button:active{box-shadow:1px 1px 0 var(--ink)}
+.libre{font-weight:630;font-size:.95rem;text-align:center;padding-right:.54rem;color:var(--rouge)}
+.agenda>a{display:inline-block;margin-top:13px}
+@media(min-width:1840px){.affiche{border-inline:2px solid;min-height:0}}
+@media(max-width:1120px){.agenda{padding-inline:3vw}.affiche{grid-template-columns:40% 60%}.couverture{padding-inline:3vw}.couverture h2{font-size:5.95vw}#planning li{grid-template-columns:17% minmax(0,1fr) max-content;gap:10px}#planning button{font-size:.84rem;padding-inline:12px}.libre{font-size:.86rem}#planning p{font-size:.88rem}}
+@media(max-width:900px){.affiche{display:block}.couverture{display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;align-content:center;border-right:0;border-bottom:2px solid;padding:18px 6vw;min-height:24vw}.couverture h2{grid-area:1/1;font-size:8vw;margin-top:0}.trim{display:none}.tigre{width:117%;grid-area:1/2;margin:-12% 0 -12% -8%}.agenda{padding:33px 6vw 44px}#jours{margin-bottom:35px}#jours button{min-height:82px}.when p{font-size:1.08rem}#planning li{gap:12px}#planning strong{font-size:1.2rem}#planning time{font-size:1.29rem}#planning button{padding-inline:16px;font-size:.93rem}#now{font-size:2.4rem}}
+@media(max-width:580px){.entete{gap:5px;padding-block:12px}.entete p{display:none}.entete a{font-size:.8rem}h1{font-size:clamp(1.04rem,5.55vw,1.7rem)}.couverture{min-height:145px;grid-template-columns:51% 49%;padding-inline:5vw}.couverture h2{font-size:8.4vw}.tigre{width:121%;margin-left:-11%}.agenda{padding:23px 5vw 36px}.when p{font-size:1rem}.when p+p{font-size:.885rem}#jours{gap:5px;margin:12px 0 28px}#jours button{font-size:.79rem;min-height:66px;border-radius:28px;gap:5px}#jours b{font-size:1.44rem}#now{font-size:clamp(1.7rem,7.55vw,2.5rem)}#planning{margin:14px 0 18px}#planning li{grid-template-columns:21% minmax(0,1fr);align-items:start;gap:9px;padding-block:16px}#planning strong{font-size:1.14rem}#planning p{font-size:.875rem;line-height:1.44;margin-top:4px}#planning time{font-size:1.07rem;line-height:1.24}#planning button,.libre{grid-column:2;justify-self:start}#planning button{min-height:41px;font-size:.875rem;box-shadow:2px 2px var(--ink);padding:10px 15px}.libre{font-size:.88rem}.hint{font-size:.91rem}.agenda>a{font-size:.86rem}}
+@media(max-width:355px){.entete{padding-inline:14px}.entete a{font-size:.72rem}.tigre{width:120%}.couverture{min-height:124px}#planning time{font-size:.98rem}#jours b{font-size:1.24rem}#jours button{font-size:.75rem;min-height:60px}.when p{font-size:.93rem}.when p+p{font-size:.82rem}}

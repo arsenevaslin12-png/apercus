@@ -1,0 +1,183 @@
+:root{
+ --paper:#fbf3de;--ink:#163d34;--bar:#10382e;--barink:#fff5da;--accent:#873b22;--on:#fff9e8;
+ --font:'dm-sans',Arial,sans-serif;--display:'fraunces',Georgia,serif;--weight:540;
+ --rad:4px;--rule:#b4a581;--edge:max(4.5vw,calc((100vw - 1410px)/2));
+}
+body{background:var(--paper);min-height:100svh;display:flex;flex-direction:column}
+.sample,footer{padding-inline:max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right));flex:none}
+.sample button,footer button{min-height:44px}
+.sample{border-bottom:1px solid #dcb87552}
+main{flex:1 0 auto;display:grid}
+.epiphany{isolation:isolate;display:grid;grid-template-columns:52% 48%;align-items:stretch}
+.tin{
+ color:#ffebbe;background-color:#164836;isolation:isolate;position:relative;
+ display:grid;place-items:center;align-content:center;gap:clamp(15px,2.4vw,47px);
+ padding:36px 2.45vw 48px;
+ background-image:
+ radial-gradient(ellipse at 42% 42%,#688e5a36,transparent 71%),
+ repeating-linear-gradient(45deg,transparent 0 4px,#d7e5b309 4px 5px),
+ repeating-linear-gradient(-45deg,transparent 0 3px,#00281515 3px 4px),
+ linear-gradient(160deg,#245542 0%,#123d31 72%,#10382f);
+}
+.tin::before{
+ content:"";position:absolute;inset:0 auto 0 0;width:10px;
+ background:repeating-linear-gradient(0deg,#deb275 0 2px,#ae4831 2px 6px,#fff0cf 6px 8px,#933923 8px 16px,#fff0cf 16px 18px,#ae4831 18px 22px);
+ border-right:2px solid #a87c4a;opacity:.82;
+}
+.maque{width:min(95%,760px);display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:clamp(12px,1.3vw,26px)}
+.maque>span{display:flex;align-items:center;gap:12px;font-weight:650;font-size:clamp(.65rem,.82vw,.9rem);line-height:1.35;letter-spacing:.135em;text-transform:uppercase}
+.place::before,.region::after{content:"";flex:1;height:1px;background:#d3b171}
+.brand{font:650 clamp(2.35rem,3.8vw,4.7rem)/1.1 var(--display);letter-spacing:-.058em;white-space:nowrap}
+.brand i{font:400 italic 1.06em/.98 'instrument-serif',Georgia,serif;letter-spacing:-.027em}
+.tarte{width:100%;max-width:825px;display:block;overflow:visible}
+.dish-rim{stroke:#275473;transition:stroke .35s ease}
+.epiphany[data-filling=saumon] .dish-rim{stroke:#8b3528}
+.recipe{display:grid;align-items:center;padding:clamp(38px,4.15vw,80px) 5.2vw;background-image:repeating-linear-gradient(90deg,transparent 0 4px,#8f6c1510 4px 5px),repeating-linear-gradient(0deg,#bd8d2606 0 1px,transparent 1px 5px);min-width:0}
+.recipe-inner{container-type:inline-size;width:min(100%,555px);min-width:0;justify-self:center}
+.start{font-size:.84rem;text-transform:uppercase;letter-spacing:.115em;color:var(--accent);font-weight:770;line-height:1.3}
+.start svg{vertical-align:-3px;margin-right:5px}
+.recipe h1{margin:13px 0 clamp(25px,2.5vw,39px);font:500 clamp(3rem,4.7vw,5.25rem)/1 var(--display);letter-spacing:-.058em;text-wrap:pretty}
+.recipe h1 i{margin-left:.06em;font:italic 400 1.16em/.9 'instrument-serif',Georgia,serif;color:var(--accent);letter-spacing:-.023em}
+#galette-form{gap:clamp(16px,1.65vw,25px)}
+#galette-form legend,#galette-form label,.total-row p:first-of-type{font:670 1.04rem/1.35 var(--font);padding:0;letter-spacing:-.01em}
+.garnitures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.flavour{
+ display:flex;align-items:center;padding:15px clamp(13px,1.25vw,24px);gap:clamp(12px,1.05vw,19px);
+ text-align:left;position:relative;min-height:82px;
+ border:1px solid #968966;border-radius:var(--rad);background:#fffaed;
+}
+.flavour>svg{width:clamp(43px,4vw,68px);flex:none}
+.flavour strong{font:590 clamp(1.19rem,1.62vw,1.55rem)/1.1 var(--display);letter-spacing:-.036em}
+.flavour small{font-weight:550;display:block;font-size:.97rem;line-height:1.36;margin-top:4px;font-variant-numeric:tabular-nums}
+.flavour[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.flavour[aria-pressed=true] svg{color:#fbd88c}
+.flavour[aria-pressed=true]::after{content:"";position:absolute;right:9px;top:8px;width:9px;height:5px;transform:rotate(-45deg);border-bottom:2px solid #ffe4a6;border-left:2px solid #ffe4a6}
+.weight-heading,.measure,.measure button,.quantity,.total-row,#galette-summary{display:flex;align-items:center}
+.weight-heading,.measure,.total-row,#galette-summary{justify-content:space-between}
+.weight-heading{gap:8px}
+#galette-hint{font-weight:530;font-size:.875rem;line-height:1.3;color:#4f6151}
+.measure{gap:6px;border:1px solid #998865;background:#fffbef;min-height:62px;border-radius:var(--rad);margin-top:10px}
+.measure button{
+ min-height:51px;justify-content:center;flex:none;gap:5px;padding:0 12px;
+ font-size:.91rem;line-height:1.3;font-weight:680;min-width:72px;margin:4px;border-radius:var(--rad)
+}
+.measure button svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+.quantity{cursor:text;max-width:48%;min-width:0;position:relative;justify-content:center;gap:5px;border-inline:1px solid #b5a78088;padding-inline:5px;flex:1}
+#galette-weight{
+ max-width:100%;min-width:1ch;min-height:46px;line-height:1.15;
+ width:var(--input-size,3ch);font:550 1.9rem/1.13 var(--display);
+ padding:3px 0;margin:0;text-align:center;border:none;color:var(--ink);border-radius:1px;background:transparent;
+ font-variant-numeric:tabular-nums;letter-spacing:-.035em;
+}
+#galette-weight:focus-visible{outline:2.5px solid var(--ink);outline-offset:1px;box-shadow:none}
+#galette-weight:focus{background:#ffefc6}
+#weight-unit{font:560 1.22rem/1.2 var(--display);color:#4b604b}
+.quantity:has(#galette-weight[aria-invalid=true]){background:#ffe5c5}
+#galette-error{font-weight:640;font-size:.91rem;line-height:1.35;margin-top:9px;color:#8f301b}
+#galette-error:empty{display:none}
+.total-row{gap:15px;border-top:1px solid var(--rule);padding-top:clamp(14px,1.6vw,23px)}
+.total-row>div{flex:none}
+.formula{margin-top:4px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+#galette-total{text-align:right;font:550 clamp(2.4rem,3.6vw,3.7rem)/1.05 var(--display);letter-spacing:-.06em;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+#galette-total[data-length=long]{font-size:clamp(1.45rem,2.15vw,2.15rem)}
+#galette-summary{min-height:55px;gap:10px;padding:14px 21px;letter-spacing:.002em;font-size:1.07rem}
+.fineprint{font-size:.94rem;line-height:1.47;color:#415648;margin-top:14px;font-weight:475}
+.credit{margin-top:6px;font-size:.87rem;font-weight:590}
+.credit a{display:inline-block;min-height:44px;padding-block:10px;text-underline-offset:3px}
+#result .inner{padding-bottom:32px}
+#result .under{min-height:44px}
+@media(hover:hover) and (pointer:fine){
+ .flavour[aria-pressed=false]:hover,.measure button:not(:disabled):hover{background:#f5e1b5;border-color:var(--ink)}
+ #galette-summary:hover{background:#742b19}
+ .credit a:hover{color:var(--accent)}
+}
+@media(min-width:881px) and (max-width:1150px){
+ .epiphany{grid-template-columns:49% 51%}
+ .recipe{padding-inline:3.5vw}
+ .maque{gap:9px;width:100%}
+ .maque>span{letter-spacing:.06em;font-size:.66rem;gap:5px}
+ .brand{font-size:3.5vw}
+ .flavour{padding-inline:14px;gap:10px}
+ .flavour>svg{width:45px}
+ .measure button{padding-inline:9px}
+}
+@media(min-width:881px) and (max-height:840px){
+ .recipe{padding-block:26px 13px}
+ .recipe h1{font-size:clamp(2.8rem,4.35vw,4.25rem);margin-block:9px 22px}
+ #galette-form{gap:16px}
+ .garnitures,.measure{margin-top:7px}
+ .flavour{min-height:75px;padding-block:11px}
+ .total-row{padding-top:14px}
+ .fineprint{font-size:.9rem;margin-top:13px}
+ .credit{margin-top:1px}
+ .tin{padding-block:20px}
+}
+@media(max-width:880px){
+ .epiphany{grid-template-columns:minmax(0,1fr)}
+ .tin{padding:17px 4vw 13px;gap:6px}
+ .tin::before{width:6px}
+ .maque{width:min(95%,545px);gap:14px}
+ .maque>span{font-size:.665rem;letter-spacing:.14em;gap:8px}
+ .brand{font-size:2.3rem}
+ .tarte{width:auto;height:clamp(224px,38vw,320px);max-width:100%}
+ .recipe{padding:28px 5vw 18px}
+ .recipe-inner{width:min(100%,555px)}
+ .recipe h1{font-size:clamp(2.55rem,7.15vw,3.35rem);margin:9px 0 23px}
+ .start{font-size:.79rem}
+ .flavour{padding:11px 20px;gap:16px;min-height:74px}
+ .flavour>svg{width:48px}
+ .flavour strong{font-size:1.34rem}
+ .total-row{padding-top:15px}
+ #galette-total{font-size:2.7rem}
+}
+@media(max-width:555px){
+ .sample{font-size:.745rem}
+ .tin{padding:12px 4vw 8px;gap:5px}
+ .tin::before{width:4px}
+ .maque{gap:8px;width:98%}
+ .brand{font-size:clamp(1.52rem,7vw,2.14rem)}
+ .maque>span{font-size:.59rem;letter-spacing:.06em;gap:6px}
+ .tarte{height:clamp(179px,49vw,245px)}
+ .recipe{padding:22px max(16px,5.1vw) 13px}
+ .start{font-size:.695rem;letter-spacing:.09em}
+ .start svg{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+ .recipe h1{font-size:clamp(1.93rem,8.55vw,2.85rem);margin:8px 0 19px}
+ #galette-form{gap:15px}
+ #galette-form legend,#galette-form label,.total-row p:first-of-type{font-size:.98rem}
+ .garnitures{gap:9px;margin-top:7px}
+ .flavour{padding:10px 12px;gap:10px;min-height:69px}
+ .flavour>svg{width:clamp(32px,10.75vw,47px)}
+ .flavour strong{font-size:1.16rem}
+ .flavour small{font-size:.89rem;margin-top:3px}
+ .flavour[aria-pressed=true]::after{top:7px;right:6px;width:7px;height:4px}
+ .measure{gap:1px;min-height:54px;margin-top:6px}
+ .measure button{min-height:46px;min-width:0;margin:3px;gap:4px;padding-inline:9px;font-size:.85rem}
+ .measure button svg{width:18px;height:18px}
+ #galette-hint{font-size:.81rem}
+ #galette-weight{font-size:1.62rem;min-height:44px}
+ #weight-unit{font-size:1.06rem}
+ .formula{font-size:.9rem}
+ .total-row{padding-top:13px}
+ #galette-total{font-size:clamp(2rem,9vw,2.6rem)}
+ #galette-summary{min-height:51px;font-size:1rem;padding:13px 17px}
+ .fineprint{font-size:.87rem;margin-top:12px}
+ .credit{font-size:.835rem;margin-top:2px}
+}
+@media(max-width:364px){
+ .maque{gap:6px}
+ .maque>span{font-size:.55rem;letter-spacing:.04em}
+ .recipe{padding-inline:13px}
+ .flavour{gap:8px;padding-inline:9px}
+ .flavour strong{font-size:1.05rem}
+ .flavour>svg{width:32px}
+ .measure button{padding-inline:5px}
+ .measure button svg{width:16px;height:16px}
+ .sample{font-size:.7rem}
+ #galette-total{font-size:1.91rem}
+ .tarte{height:164px}
+ #galette-summary{padding-inline:14px}
+}
+@supports(font-size:1cqi){
+ .recipe h1{font-size:min(10.67cqi,4.2rem)}
+ @media(max-width:880px){.recipe h1{font-size:min(9.7cqi,3.4rem)}}
+}

@@ -1,0 +1,203 @@
+:root{
+  --paper:#f7fbff;--ink:#152f4c;--bar:#122f51;--barink:#e7f2ff;--accent:#174f87;--on:#fff;
+  --font:'dm-sans','Segoe UI',sans-serif;--display:'instrument-serif',Georgia,serif;--weight:400;
+  --satin:#e4effb;--marque:#12548c;--regle:#788fa8;--rad:7px;--pad:max(5vw,calc((100vw - 1340px)/2));
+}
+body{min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
+.sample button,footer button{min-height:44px}
+#contenu{display:flex;flex-direction:column;flex:1}
+.boutique,.maison-fb,.carte-fb,.convives-fb,.compteur-fb,.totaux-fb{display:flex;align-items:center}
+.boutique{
+  justify-content:space-between;padding:18px var(--pad) 19px;gap:12px;
+  background:#fff;border-bottom:1px solid #aac3da;position:relative
+}
+.maison-fb{color:var(--marque);gap:clamp(12px,1.3vw,26px)}
+.maison-fb svg{width:clamp(60px,6.1vw,102px);height:auto;flex:none}
+.maison-fb div{display:flex;align-items:baseline;gap:1.04rem}
+.maison-fb span{font:italic 400 clamp(2.15rem,3.2vw,3rem)/1.1 var(--display);letter-spacing:-.043em}
+.maison-fb small{font-weight:550;font-size:.95rem;letter-spacing:.015em}
+.carte-fb{gap:.32em;padding-block:12px;font-size:.9rem;font-weight:550;text-decoration:none}
+.carte-fb svg{margin-left:2px;transition:transform .23s ease}
+.carte-fb:hover{color:var(--marque);text-decoration:underline}
+.carte-fb:hover svg{transform:translate(1px,-1px)}
+.court-fb{display:none}
+.table-fb{display:grid;grid-template-columns:52% 48%;flex:1}
+.nappe-fb{
+  --r:clamp(36px,3.55vw,63px);isolation:isolate;position:relative;display:grid;place-items:center;
+  background-color:#f5fbff;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 2px,#153d6910 2px 3px),
+    repeating-linear-gradient(0deg,transparent 0 2px,#0b315710 2px 3px),
+    linear-gradient(90deg,#2f78bf5c 50%,transparent 50%),
+    linear-gradient(0deg,#2265ac54 50%,transparent 50%);
+  background-size:auto,auto,var(--r) var(--r),var(--r) var(--r);
+  background-position:center;overflow:hidden;border-right:1px solid #7998b6
+}
+.nappe-fb::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,#ffffff36,transparent 45%,#102d5624);
+}
+.planche-fb{width:min(99%,865px);margin-top:2%;position:relative}
+#plateau-board{
+  display:block;width:100%;height:auto;overflow:visible;
+  filter:drop-shadow(3px 7px 3px #3120123d) drop-shadow(12px 25px 13px #122c4942);
+}
+.pl-aliments{filter:drop-shadow(2px 4px 2px #4e291960)}
+.pl-grain{mix-blend-mode:multiply}
+.pl-gauche-viande,.pl-droite-viande,.pl-gauche-fromage,.pl-droite-fromage,.pl-genereux{
+  transition:opacity .22s ease-out;
+}
+#plateau-board[data-kind="mixte"] :is(.pl-gauche-fromage,.pl-droite-viande),
+#plateau-board[data-kind="charcuterie"] :is(.pl-gauche-fromage,.pl-droite-fromage),
+#plateau-board[data-kind="fromage"] :is(.pl-gauche-viande,.pl-droite-viande),
+#plateau-board[data-mode="aperitif"] .pl-genereux{opacity:0}
+.etiquette-fb{
+  position:absolute;right:7%;bottom:8%;display:grid;justify-items:center;align-content:center;
+  width:clamp(100px,8.35vw,139px);aspect-ratio:1/1;transform:rotate(8deg);
+  background:#ffed9b;color:#452b1d;border-radius:50%;
+  font-size:clamp(.8rem,1.1vw,1.05rem);font-weight:600;line-height:1.4;
+  box-shadow:inset 0 0 0 5px #ffed9b,inset 0 0 0 6.4px #60441f,2px 5px 5px #2b314129
+}
+.etiquette-fb strong{
+  font:italic 400 clamp(2.85rem,4vw,4.35rem)/.97 var(--display);letter-spacing:-.055em;
+  padding-right:.07em;margin-bottom:.04em
+}
+#plateau-form{
+  width:min(80%,510px);margin:auto;min-width:0;
+  padding:clamp(28px,3vw,61px) 0 clamp(32px,3vw,58px);gap:clamp(18px,1.62vw,28px);
+  font-size:1.04rem;line-height:1.35;
+}
+#titre-plateau{font-size:clamp(3.55rem,5.25vw,5.5rem);line-height:1.04;letter-spacing:-.035em;color:var(--bar)}
+#plateau-form :is(legend,label){font-weight:610;letter-spacing:-.016em}
+#plateau-form legend{padding:0;margin-bottom:10px}
+.convives-fb{justify-content:space-between;gap:8px}
+.compteur-fb{
+  border-radius:var(--rad);background:#fff;border:1px solid var(--regle);min-width:152px;
+  width:35%;justify-content:space-between
+}
+.compteur-fb button{font-size:1.55rem;font-weight:460;line-height:1;min-width:44px;min-height:46px;color:var(--accent);border-radius:6px}
+.compteur-fb button:not(:disabled):hover{background:var(--satin)}
+#plateau-people{
+  border:0;border-radius:2px;background:transparent;
+  margin:0;padding:0 1px;min-height:42px;width:100%;
+  text-align:center;font-size:1.3rem;font-weight:650;appearance:textfield;-moz-appearance:textfield
+}
+#plateau-people::-webkit-outer-spin-button,#plateau-people::-webkit-inner-spin-button{appearance:none;margin:0}
+.compteur-fb:has([aria-invalid="true"]){border-color:#a0291b}
+#plateau-count-error{font-size:.875rem;line-height:1.35;font-weight:550;color:#9e291c;margin-top:8px}
+#plateau-count-error:empty{display:none}
+.composition-fb,.portions-fb{display:grid;gap:10px}
+.composition-fb{grid-template-columns:.94fr 1.18fr 1fr}
+.composition-fb button,.portions-fb button{
+  background:#fff;padding:10px 3px;border:1px solid var(--regle);border-radius:var(--rad);min-height:48px;
+  font-size:1rem;font-weight:550;letter-spacing:-.01em
+}
+#plateau-form [aria-pressed=false]:hover{border-color:var(--marque);background:#eef6ff}
+.composition-fb button[aria-pressed=true]{color:white;border-color:var(--accent);background:var(--accent);font-weight:650}
+.portions-fb{grid-template-columns:1fr 1fr}
+.portions-fb button{
+  text-align:left;padding:14px clamp(12px,1.4vw,24px) 15px;position:relative;
+  display:flex;flex-direction:column;gap:5px;line-height:1.25;
+}
+.portions-fb button::after{
+  position:absolute;content:"";top:16px;right:14px;
+  width:15px;height:15px;border-radius:50%;border:1.5px solid #738ca5;background:white
+}
+.portions-fb button[aria-pressed=true]{
+  background:#e5f1ff;border-color:#1b5794;box-shadow:inset 0 0 0 1px var(--accent)
+}
+.portions-fb button[aria-pressed=true]::after{
+  border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px #fff
+}
+.portions-fb button span{font-size:1.1rem;font-weight:660;letter-spacing:-.02em}
+.portions-fb button small{font-size:.93rem;font-weight:460;color:#435d76}
+.totaux-fb{
+  justify-content:space-between;align-items:start;gap:10px;line-height:1.25;border-top:1px solid #b2c8dd;
+  padding-top:clamp(16px,1.5vw,23px);font-size:.94rem;color:#395872
+}
+.totaux-fb div{min-width:0}
+.totaux-fb strong{
+  display:block;color:var(--ink);font:580 clamp(2rem,2.7vw,2.81rem)/1.14 'bricolage-grotesque',var(--font);
+  letter-spacing:-.027em;font-variant-numeric:tabular-nums;margin-top:5px;overflow-wrap:anywhere
+}
+.totaux-fb div:last-child{text-align:right}
+#plateau-total{color:#104c83}
+.suite-fb{display:grid;gap:10px}
+#plateau-summary{
+  width:100%;gap:13px;font-size:1.075rem;font-weight:630;min-height:55px;letter-spacing:-.01em
+}
+.suite-fb p{font-size:.835rem;color:#486078;text-align:center;max-width:none;line-height:1.35}
+@media(min-width:881px) and (max-width:1070px){
+  .table-fb{grid-template-columns:49% 51%}
+  #plateau-form{width:86%}
+  .portions-fb button{padding-inline:13px}
+  .portions-fb button::after{right:11px}
+}
+@media(max-width:880px){
+  .table-fb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .boutique{padding-block:11px}
+  .maison-fb div{gap:9px}
+  .maison-fb span{font-size:1.93rem}
+  .nappe-fb{--r:34px;border:0;border-bottom:1px solid #9db8d3}
+  .planche-fb{margin:0;width:min(78vw,440px)}
+  .etiquette-fb{right:max(7%,calc(50% - 225px));bottom:10%;width:92px;font-size:.8rem}
+  .etiquette-fb strong{font-size:2.55rem}
+  #plateau-form{width:min(90%,560px);margin:auto;padding:26px 0 29px;gap:20px}
+  #titre-plateau{font-size:3.55rem}
+  .portions-fb button{padding-inline:17px}
+}
+@media(max-width:580px){
+  .boutique{gap:8px;padding-block:10px}
+  .maison-fb{gap:8px}
+  .maison-fb svg{width:46px}
+  .maison-fb div{display:block}
+  .maison-fb span{font-size:1.8rem;white-space:nowrap;display:block}
+  .maison-fb small{display:block;line-height:1.2;font-size:.73rem}
+  .carte-fb{font-size:.835rem}
+  .carte-fb span{display:none}
+  .carte-fb .court-fb{display:inline}
+  .nappe-fb{--r:26px}
+  .planche-fb{width:min(69vw,340px);margin:-1.6% 6% -.4% 0}
+  .etiquette-fb{width:73px;right:6%;bottom:8%;font-size:.69rem;box-shadow:inset 0 0 0 4px #ffed9b,inset 0 0 0 5px #60441f,2px 5px 5px #2b314129}
+  .etiquette-fb strong{font-size:2.05rem}
+  #plateau-form{gap:15px;padding:17px 0 22px;font-size:1rem}
+  #titre-plateau{font-size:clamp(2.63rem,11.8vw,3.35rem)}
+  .compteur-fb{min-width:136px}
+  .compteur-fb button{min-height:44px}
+  #plateau-form legend{margin-bottom:7px}
+  .composition-fb,.portions-fb{gap:7px}
+  .composition-fb button,.portions-fb button{font-size:.95rem;min-height:44px}
+  .portions-fb button{padding:12px;gap:4px}
+  .portions-fb button span{font-size:1.015rem}
+  .portions-fb button small{font-size:.855rem}
+  .portions-fb button::after{top:14px;right:10px;width:13px;height:13px}
+  .totaux-fb{padding-top:12px;font-size:.85rem}
+  .totaux-fb strong{font-size:1.85rem;margin-top:3px}
+  .suite-fb{gap:8px}
+  #plateau-summary{min-height:51px;font-size:1rem;padding:11px;gap:11px}
+  .suite-fb p{font-size:.79rem}
+}
+@media(max-width:370px){
+  .maison-fb svg{width:35px}
+  .maison-fb span{font-size:1.58rem}
+  .carte-fb{font-size:.79rem}
+  #plateau-form{width:91%;font-size:.93rem}
+  .composition-fb button{font-size:.86rem}
+  .portions-fb button{padding-inline:9px}
+  .portions-fb button span{font-size:.94rem}
+  .portions-fb button small{font-size:.8rem}
+  .portions-fb button::after{right:8px;width:11px;height:11px}
+  .composition-fb,.portions-fb{gap:5px}
+  .etiquette-fb{width:64px;right:5.5%;bottom:7.5%}
+  .etiquette-fb strong{font-size:1.8rem}
+}
+@media(min-width:881px) and (max-height:820px){
+  #plateau-form{gap:16px;padding-block:23px 27px}
+  #plateau-form legend{margin-bottom:8px}
+  #titre-plateau{font-size:clamp(3.45rem,4.9vw,4.3rem)}
+  .boutique{padding-block:12px}
+  .planche-fb{max-width:750px}
+  .portions-fb button{padding-block:13px}
+  .totaux-fb{padding-top:15px}
+  footer{padding-block:12px 16px}
+}

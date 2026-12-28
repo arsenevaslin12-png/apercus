@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f1"><meta name="description" content="Agence BIP · Projet de vente · Maquette indépendante de Sureau, sans envoi de données.">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self';script-src 'self';img-src 'self' data: blob:;font-src 'self';connect-src 'none';base-uri 'none';object-src 'none';form-action 'none'">
+<title>Agence BIP · Projet de vente · Maquette Sureau</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../media/base.css"><link rel="stylesheet" href="style.css">
+<script defer src="../media/base.js"></script><script defer src="page.js"></script></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="sample"><span>Maquette indépendante de Sureau</span><button type="button" class="under" data-info>À propos</button></div>
+<main id="contenu"><header class="mast">
+ <h1 translate="no"><span class="mark">BIP</span><span class="office">Agence immobilière<small>Le Pian-Médoc</small></span></h1>
+ <a href="https://www.agence-bip.fr/estimer-votre-bien-avec-agence-bip-agence-immobiliere-eysines" rel="noreferrer" target="_blank" aria-label="Accéder au formulaire détaillé de BIP sur le site officiel"><span>Estimation <span class="pc">détaillée </span>BIP</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16 15 3H4m11 0v11"/></svg></a>
+</header>
+<section id="echange" aria-labelledby="titre-contact">
+ <div class="intro">
+  <h2 id="titre-contact">Vous pensez<br> à vendre <span>?</span></h2>
+  <p>Pour en parler avec l’agence, la commune suffit. Vous pourrez préciser l’adresse plus tard.</p>
+ </div>
+ <figure class="blueprint">
+  <figcaption class="cartouche"><span class="refnum" aria-hidden="true">BIP — <b id="num">01</b></span><span id="type-title" aria-live="polite">Maison</span><span class="caption">Croquis indicatif</span></figcaption>
+  <svg id="plan" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 660 462">
+   <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V5" stroke="#dcf1fd" stroke-width="1.4"/></pattern>
+    <pattern id="soil" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".92" fill="#c6d9fc"/></pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0V4" stroke="#174081" stroke-width=".92"/></pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0V4" stroke="#ceef81" stroke-width="1.7"/></pattern>
+   </defs>
+   <g id="drawing"></g>
+   <g fill="none" stroke="#f1f5ff" stroke-width="1.15"><path d="M35 41V22h19m552 0h19v19M35 421v19h19m552 0h19v-19"/></g>
+  </svg>
+  <fieldset class="selector" form="ask"><legend>Quel type de bien ?</legend>
+   <div class="kinds">
+    <button type="button" data-mode="Maison" aria-controls="type-title ask" aria-pressed="true">Maison</button>
+    <button type="button" data-mode="Appartement" aria-controls="type-title ask">Appartement</button>
+    <button type="button" data-mode="Terrain" aria-controls="type-title ask">Terrain</button>
+    <button type="button" data-mode="Autre bien" aria-controls="type-title ask">Autre</button>
+   </div>
+  </fieldset>
+ </figure>
+ <form id="ask" aria-labelledby="titre-contact" autocomplete="off" novalidate>
+  <label for="city">Commune du bien<input id="city" name="commune" maxlength="58" autocomplete="off" required placeholder="Le Pian-Médoc…" pattern=".*\S.*"></label>
+  <p role="alert" id="city-error" hidden>Indiquez le nom de la commune pour préparer votre message.</p>
+  <label for="when">Moment préféré pour échanger<select name="creneau" id="when" autocomplete="off"><option>Le matin</option><option>Entre midi et deux</option><option>L’après-midi</option><option>Sans préférence</option></select></label>
+  <button type="submit" class="primary">Relire mon message <svg width="27" height="18" aria-hidden="true" viewBox="0 0 27 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 9H25M17 1l8 8-8 8"/></svg></button>
+  <div class="trial"><button type="button" class="tester under" data-demo="estimation">Tester avec un exemple</button><span class="hint">Aucun envoi</span></div>
+ </form>
+</section>
+<aside class="fine" aria-labelledby="titre-complet"><div><h2 id="titre-complet">Prêt à détailler votre projet ?</h2><p>Le formulaire de l’agence permet de préciser la surface, le nombre de pièces et l’adresse du bien.</p></div><a href="https://www.agence-bip.fr/estimer-votre-bien-avec-agence-bip-agence-immobiliere-eysines" rel="noreferrer" target="_blank">Accéder au formulaire détaillé de BIP <span aria-hidden="true">↗</span></a></aside></main>
+<footer><span>Proposition de Sureau · Aperçu non officiel</span><button type="button" data-info class="under">Informations et confidentialité</button></footer>
+<dialog id="info" aria-labelledby="titre-info"><div class="inner">
+<button data-close class="close" aria-label="Fermer">×</button>
+<h2 id="titre-info">À propos de cet aperçu</h2>
+<p>Cette maquette de Sureau illustre une proposition de site. Le dessin et la mise en page sont des propositions originales. Aucun achat, devis ou rendez-vous n’est enregistré.</p>
+<p>Les choix restent dans cet onglet. La maquette n’emploie ni outil de mesure d’audience ni cookie publicitaire. L’hébergeur traite les requêtes nécessaires à l’affichage. Les sites externes ont leurs propres conditions.</p>
+<p>Pour signaler une erreur ou demander le retrait de cette page, répondez au message de Sureau qui vous a transmis ce lien.</p><button class="primary" data-close>Revenir à la maquette</button></div></dialog>
+<dialog id="result" aria-labelledby="titre-result"><div class="inner"><button data-close class="close" aria-label="Fermer">×</button>
+<h2 id="titre-result">Votre message</h2><p id="prose"></p><p class="small" id="extra"></p>
+<div class="buttons"><button id="copy" class="primary">Copier le texte</button><button data-close class="under">Modifier</button></div><p role="status" id="copied"></p></div></dialog>
+</body></html>
