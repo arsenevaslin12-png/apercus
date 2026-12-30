@@ -36,9 +36,75 @@ function mesh(model){
  }
  return {array:new Float32Array(vertices.concat(clear)),solid:vertices.length/10,glass:clear.length/10}
 }
+// Z-buffer logiciel pour les navigateurs mobiles sans WebGL 2.
+function cpuRenderer(canvas,geometry){
+ const ctx=canvas.getContext('2d');
+ if(!ctx)throw Error('Canvas 2D');
+ const {array:a,solid,glass}=geometry;
+ const total=solid+glass,proj=new Float32Array(3*total),sun=new Float32Array(3*total);
+ const side=768,shade=new Float32Array(side*side);
+ let buffer,depth;
+ const byte=n=>Math.min(255,Math.max(0,n))|0;
+ function triangles(p,w,h,zbuf,pix){
+  const count=pix?total:solid;
+  for(let i=0;i<count;i+=3){
+   const j=i*3,b=i*10;
+   const X=p[j],Y=p[j+1],Z=p[j+2],x1=p[j+3]-X,y1=p[j+4]-Y,x2=p[j+6]-X,y2=p[j+7]-Y;
+   const area=x1*y2-y1*x2;
+   if(area>=-.001||Z<=0||p[j+5]<=0||p[j+8]<=0)continue;
+   const loX=Math.max(0,Math.ceil(X+Math.min(0,x1,x2))),hiX=Math.min(w-1,Math.floor(X+Math.max(0,x1,x2)));
+   const loY=Math.max(0,Math.ceil(Y+Math.min(0,y1,y2))),hiY=Math.min(h-1,Math.floor(Y+Math.max(0,y1,y2)));
+   if(loX>hiX||loY>hiY)continue;
+   const du=y2/area,dv=-y1/area,uz=p[j+5]-Z,vz=p[j+8]-Z;
+   const k=a[b+9],N=Math.max(0,.48*a[b+3]-.64*a[b+4]+.6*a[b+5]);
+   const ambient=(.78+.22*a[b+5]+.08*a[b+3]);
+   let r=a[b+6]*255,g=a[b+7]*255,bl=a[b+8]*255;
+   if(k===9&&a[b+2]<0&&a[b+5]>.5){r=164;g=172;bl=115}
+   if(k===9&&a[b+2]>0){r=74;g=89;bl=53}
+   if(k===9&&a[b+5]<.1&&a[b+2]<0){r=112;g=87;bl=66}
+   for(let y=loY;y<=hiY;y++){
+    let u=(loX-X)*du-(y-Y)*x2/area,v=(loX-X)*dv+(y-Y)*x1/area;
+    for(let x=loX,t=y*w+x;x<=hiX;x++,t++,u+=du,v+=dv){
+     if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+     const z=Z+u*uz+v*vz;
+     if(z<=zbuf[t])continue;
+     if(!pix){zbuf[t]=z;continue}
+     const off=t*4;
+     if(k===7){pix[off]=pix[off]*.49+36;pix[off+1]=pix[off+1]*.49+58;pix[off+2]=pix[off+2]*.49+63;pix[off+3]=255;continue}
+     zbuf[t]=z;
+     let direct=0;
+     if(N>0){
+      const U=u*p[j+5]/z,V=v*p[j+8]/z,T=1-U-V;
+      const sx=(sun[j]*T+sun[j+3]*U+sun[j+6]*V+.5)|0,sy=(sun[j+1]*T+sun[j+4]*U+sun[j+7]*V+.5)|0;
+      const sz=sun[j+2]*T+sun[j+5]*U+sun[j+8]*V;
+      if(shade[sy*side+sx]<sz+.026/N+.012)direct=N;
+     }
+     pix[off]=byte(r*(ambient*.74+direct*.655));pix[off+1]=byte(g*(ambient*.79+direct*.535));pix[off+2]=byte(bl*(ambient*.87+direct*.38));pix[off+3]=255;
+    }
+   }
+  }
+ }
+ for(let i=0,j=0;i<a.length;i+=10,j+=3){
+  let x=a[i],y=a[i+1],z=a[i+2];
+  sun[j]=side*(.5+(.8*x+.6*y)/42);sun[j+1]=side*(.5-(-.36*x+.48*y+.8*z)/42);sun[j+2]=21+.48*x-.64*y+.6*z;
+ }
+ triangles(sun,side,side,shade,null);
+ return (w,h,x,y,k,j,d,f)=>{
+  if(!buffer||w!==buffer.width||h!==buffer.height){buffer=ctx.createImageData(w,h);depth=new Float32Array(w*h)}
+  depth.fill(0);buffer.data.fill(0);
+  for(let i=0,l=0;i<a.length;i+=10,l+=3){
+   let A=a[i],B=a[i+1]+(id===0?2.45:1),C=a[i+2]-[1.35,2.52,2.06][id],q=x*A+y*B;
+   let inv=1/(d-k*q-j*C),s=.5*h*f*inv;
+   proj[l]=w*.5+s*(-y*A+x*B);proj[l+1]=h*.5-s*(k*C-j*q);proj[l+2]=inv;
+  }
+  triangles(proj,w,h,depth,buffer.data);ctx.putImageData(buffer,0,0)
+ }
+}
+
 function start(model){
  const g=c.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:false});
- if(!g)throw Error('WebGL 2');
+ const render=g?hardware(model):cpuRenderer(c,mesh(model));
+ function hardware(model){
  const {array,solid,glass}=mesh(model);
  const vert=`#version 300 es
  layout(location=0) in vec3 p;
@@ -126,22 +192,26 @@ function start(model){
  g.viewport(0,0,1536,1536);g.clear(g.DEPTH_BUFFER_BIT);g.disable(g.CULL_FACE);g.drawArrays(g.TRIANGLES,0,solid);
  g.enable(g.CULL_FACE);g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(shader);
  const uni=k=>g.getUniformLocation(shader,k);
- let az,el,zoom,pending=false;
- function reset(){az=[.48,-.49,.42][id];el=.337;zoom=1;refresh()}
- function refresh(){if(!pending){pending=true;requestAnimationFrame(draw)}}
- function draw(){
-  pending=false;if(!dialog.open||index)return;
-  const px=Math.min(2,window.devicePixelRatio||1,1700/Math.max(1,c.clientWidth),1550/Math.max(1,c.clientHeight));
-  const w=Math.round(c.clientWidth*px),h=Math.round(c.clientHeight*px);if(!w||!h)return;
-  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
-  const x=Math.sin(az),y=-Math.cos(az),k=Math.cos(el),j=Math.sin(el),dist=31/zoom;
-  const f=Math.min(w/h,1.58)*2.65;
+ return function(w,h,x,y,k,j,dist,f){
   g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
   g.uniform3f(uni('eye'),dist*x*k,dist*y*k-(id===0?2.45:1),dist*j+[1.35,2.52,2.06][id]);
   g.uniform3f(uni('X'),-y,x,0);g.uniform3f(uni('Y'),-x*j,-y*j,k);g.uniform3f(uni('Z'),-x*k,-y*k,-j);
   g.uniform2f(uni('lens'),f*h/w,f);
   g.drawArrays(g.TRIANGLES,0,solid);
   g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);g.drawArrays(g.TRIANGLES,solid,glass);g.depthMask(true);g.disable(g.BLEND);
+ };
+ }
+ let az,el,zoom,pending=false;
+ function reset(){az=[.48,-.49,.42][id];el=.337;zoom=1;refresh()}
+ function refresh(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+ function draw(){
+  pending=false;if(!dialog.open||index)return;
+  const px=Math.min(2,window.devicePixelRatio||1,(g?1700:1100)/Math.max(1,c.clientWidth),(g?1550:1040)/Math.max(1,c.clientHeight));
+  const w=Math.round(c.clientWidth*px),h=Math.round(c.clientHeight*px);if(!w||!h)return;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=Math.sin(az),y=-Math.cos(az),k=Math.cos(el),j=Math.sin(el),dist=31/zoom;
+  const f=Math.min(w/h,1.58)*2.65;
+  render(w,h,x,y,k,j,dist,f);
  }
  function move(dx,dy,scale=1){az-=dx;el=clamp(el+dy,.047,1.47);zoom=clamp(zoom*scale,.55,2.45);refresh()}
  const points=new Map(),sep=()=>{const [a,b]=points.values();return Math.max(2,Math.hypot(a[0]-b[0],a[1]-b[1]))};
