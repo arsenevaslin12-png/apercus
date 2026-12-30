@@ -1,0 +1,74 @@
+.vue{position:relative;display:block;isolation:isolate;overflow:hidden;text-decoration:none;background:#d7dcd4;cursor:zoom-in}
+.vue img{display:block;width:100%;height:auto;object-fit:cover;transition:transform .65s ease}
+.vue:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.vue:after{content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#12140e38);pointer-events:none}
+.vue .expand,.vue .enter{position:absolute;z-index:1;right:17px;bottom:17px;background:#fffef9;color:#161c18;display:flex;align-items:center;justify-content:center;gap:11px;min-height:46px;padding:0 17px;font-size:15px;font-weight:650;line-height:1.15;letter-spacing:-.02em;box-shadow:0 2px 20px #0001}
+.vue .expand{width:44px;min-height:44px;padding:0;font:400 25px/1 Arial}
+.vue .enter svg{display:block;width:23px;height:23px;aspect-ratio:auto;background:none;border:none}
+[data-villa="0"] .enter{background:#d6f1a4}
+[data-villa="1"] .enter{border-radius:3px}
+[data-villa="1"] .hero-fig img{aspect-ratio:2.28;object-position:center 49%}
+[data-villa="1"] .hero-fig{border:0}
+[data-villa="2"] .enter{color:#fff;background:#1f493a}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.vue:hover img{transform:scale(1.035)}}
+html.inVisit{overflow:hidden}
+dialog.visite{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:none;overflow:hidden;background:#e3e3da;color:#20241f;font:inherit;overscroll-behavior:contain}
+dialog.visite[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.visite::backdrop{background:#141814ed}
+.visite [hidden]{display:none!important}
+.visite button{border:0;color:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:5px;font:inherit;padding:0;min-height:46px;min-width:46px;border-radius:4px;background:#ffffffec;touch-action:manipulation}
+.visite button svg{display:block;width:22px;height:22px}
+.visite button:focus-visible,.visite canvas:focus-visible{outline:3px solid #337463;outline-offset:-3px}
+.visite button:disabled{opacity:.42;cursor:default}
+.visitTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left))}
+.visitTop strong{display:block;font-size:clamp(18px,2.4vw,27px);line-height:1.1;letter-spacing:-.04em}
+.visitTop small{display:block;font-size:12px;margin-top:5px}
+.space{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#faf8f3 4%,#e3e3da 74%)}
+.space canvas,.space .shot{display:block;width:100%;height:100%;object-fit:contain;touch-action:none}
+.space canvas{cursor:grab}
+.space canvas:active{cursor:grabbing}
+.hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#faf9f2ee;color:#20241f;border-radius:3px;font-size:13px;width:max-content;max-width:95%;padding:7px 12px;text-align:center;pointer-events:none}
+.camtools{position:absolute;bottom:15px;right:max(18px,env(safe-area-inset-right));display:flex;gap:4px}
+.visitTabs{display:flex;gap:10px;justify-content:center;padding:11px 8px max(18px,env(safe-area-inset-bottom))}
+.visitTabs button{background-size:cover;background-position:center;border:2px solid transparent;width:clamp(46px,16vw,86px);height:clamp(48px,10vh,62px)}
+.visitTabs button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+.visitTabs .orbit{font-weight:650;font-size:14px}
+.visite.photoMode,.photoMode .space{background:#171a18;color:#fafaf7}
+.visite.photoMode .dismiss,.visite.photoMode .orbit{color:#20241f}
+@media(max-width:850px){
+ [data-villa="1"] .hero-fig img{aspect-ratio:1.64}
+ .vue .enter,.vue .expand{bottom:12px;right:12px;font-size:14px}
+ .vue .expand{font-size:23px}
+ .camtools{left:50%;right:auto;transform:translateX(-50%);bottom:57px}
+ .hint{font-size:12px}
+ .visitTabs{gap:7px}
+}
+@media(max-width:540px){
+ .visitTabs .orbit{flex-direction:column;gap:1px;font-size:12px}
+ .hero .art-cap,.hero .caption,.hero .hero-cap{display:block;font-size:11px;line-height:1.5}
+ .hero figcaption>span{display:block}
+ .hero figcaption>span:first-child{font-weight:650}
+ .hero .hero-copy h1{font-size:clamp(40px,11vw,56px);margin:15px 0;max-width:100%}
+ .hero .hero-copy h1 br:first-of-type{display:none}
+ .hero .hero-copy .jump{display:none}
+ .hero .hero-copy .intro{font-size:16px}
+ [data-villa="0"] .hero{gap:19px;padding-top:22px}
+ [data-villa="1"] .hero-h{gap:12px;margin-bottom:18px}
+ [data-villa="1"] .hero-h .arrow-link{display:none}
+ [data-villa="1"] .hero-fig img{aspect-ratio:1.53}
+ [data-villa="2"] .hero{padding-block:26px}
+ [data-villa="2"] .hero p{margin-bottom:13px}
+ [data-villa="2"] .hero .textlink{font-size:14px}
+ .vue .enter{min-height:44px;padding:0 13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .visitTop{position:absolute;top:0;left:0;right:0;z-index:2;pointer-events:none;padding:6px 12px}
+ .visitTop small{display:none}
+ .visitTop button{pointer-events:all}
+ dialog.visite[open]{grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 76px}
+ .visitTabs{flex-direction:column;padding:50px 12px 6px 2px;gap:6px}
+ .visitTabs button{height:44px;width:54px;min-height:36px}
+ .hint{display:none}
+ .camtools{left:12px;right:auto;bottom:10px;transform:none;flex-direction:column}
+ .photoMode .visitTop strong{visibility:hidden}
+}
